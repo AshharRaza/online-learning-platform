@@ -1,0 +1,1 @@
+ALTER TABLE `admin_table` MODIFY COLUMN `password` varchar(500) NOT NULL;

@@ -1,0 +1,2 @@
+ALTER TABLE `online_course` ADD `user_id` int NOT NULL;--> statement-breakpoint
+ALTER TABLE `online_course` ADD CONSTRAINT `online_course_user_id_admin_table_id_fk` FOREIGN KEY (`user_id`) REFERENCES `admin_table`(`id`) ON DELETE cascade ON UPDATE no action;
