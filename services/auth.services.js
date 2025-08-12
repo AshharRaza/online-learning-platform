@@ -1,6 +1,6 @@
 import  argon2 from "argon2"
 import { db } from "../config/db.js"
-import { admin, courses, paymentTable, register } from "../drizzle/schema.js"
+import { admin, courses, paymentTable, register, sessionTable } from "../drizzle/schema.js"
 import { and, eq } from "drizzle-orm"
 import jwt from "jsonwebtoken"
 
@@ -49,6 +49,26 @@ export const generateToken = ({id,name,email}) => {
         expiresIn: "30d"
     })
 }
+
+// export const createSession = async(userId, {ip, userAgent}) => {
+//   console.log(ip,userAgent)
+//   const [session] = await db.insert(sessionTable).values(userId,ip,userAgent).$returningId()
+//   return session
+
+// }
+
+// export const createAccessToken = async({id,name,email,sessionId}) => {
+//   return jwt.sign({id,name,email,sessionId}, process.env.JWT_SECRET,{
+
+//     expiresIn: 15*60
+//   })
+// }
+// export const createRefreshToken = async({id,name,email,sessionId}) => {
+//   return jwt.sign({sessionId}, process.env.JWT_SECRET,{
+
+//     expiresIn: "1w"
+//   })
+// }
 
 export const verifyToken = (token) => {
     return jwt.verify(token,process.env.JWT_SECRET);

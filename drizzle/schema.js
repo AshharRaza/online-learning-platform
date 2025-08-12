@@ -1,4 +1,5 @@
 import { relations, sql } from "drizzle-orm";
+import { text } from "drizzle-orm/gel-core";
 import {
   mysqlTable,
   int,
@@ -84,3 +85,31 @@ export const courseRelation = relations(courses,({one}) => ({
     references: [admin.id]
   })
 }))
+
+export const sessionTable = mysqlTable("session_table",{
+
+  id: int().autoincrement().primaryKey(),
+  userId: int("user_id").notNull().references(() => register.id,{onDelete: "cascade"}),
+  userAgent: text("user_agent"),
+  ip: varchar({length: 255}),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+})
+
+export const registerRelation = relations(register,({many}) => ({
+
+  sessions : many(sessionTable)
+}))
+
+export const sessionsRelation = relations(sessionTable,({one}) => ({
+
+  register_table: one(register,{
+    fields:[sessionTable.userId],
+    references: [register.id]
+  })
+}))
+
+
+//  userId: int("user_id")
+//     .notNull()
+//     .references(() => admin.id, { onDelete: "cascade" }),

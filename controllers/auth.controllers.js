@@ -1,4 +1,4 @@
-import { AdminUserEmail, BackLockCheck, CheckUserEmail, comparePassword, generateToken, GetCourse, hashComingPassword, StoreAdminData, StorePaymentDetail, StoreUserBack } from "../services/auth.services.js"
+import { AdminUserEmail, BackLockCheck, CheckUserEmail, comparePassword,  generateToken,  GetCourse, hashComingPassword, StoreAdminData, StorePaymentDetail, StoreUserBack } from "../services/auth.services.js"
 import { BackendData } from "../services/courseData.services.js"
 
 export const PostRegister = async(req,res) => {
@@ -115,6 +115,32 @@ export const PostLogin = async(req,res) => {
 
     return res.status(200).json({message:"Login Successful"})
 
+    // console.log(req.clientIp)
+    // const session = await createSession(user.id,{
+    //     ip: req.clientIp,
+    //     userAgent: req.headers["user-agent"],
+    // })
+    // const accessToken = createAccessToken(
+    //    { id: user.id,
+    //     name: user.name,
+    //     email: user.email,
+    //     sessionId: session.id
+    
+    // }
+    // )
+    // const RefreshToken = createRefreshToken(session.id)
+
+    // const baseConfig = {httpOnly: true, secure: true};
+    // res.cookie("access_token",accessToken,{
+    //     ...baseConfig,
+    //     maxAge: "15d"
+    // })
+
+    // res.cookie("refresh_token",RefreshToken,{
+    //     ...baseConfig,
+    //     maxAge: 15*60
+    // })
+
 }
 
 export const PostBuyCourse = async(req,res) => {
@@ -187,3 +213,4 @@ export const RequestAdmin = (req,res) => {
     }
     return res.status(200).json(req.user)
 }
+
